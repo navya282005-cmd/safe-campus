@@ -1,0 +1,51 @@
+@model SafeCampus.Models.User
+@{
+    ViewData["Title"] = "My Profile";
+    var reports = ViewBag.Reports as List<SafeCampus.Models.IncidentReport> ?? new List<SafeCampus.Models.IncidentReport>();
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm text-center p-4">
+            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width:80px;height:80px">
+                <i class="fas fa-user fa-2x"></i>
+            </div>
+            <h4 class="fw-bold mb-1">@Model.FullName</h4>
+            <p class="text-muted small mb-2">@Model.Email</p>
+            <span class="badge bg-primary mx-auto mb-3">@Model.Role</span>
+            <hr />
+            <div class="text-start small">
+                <p class="mb-1"><strong>College:</strong> @(Model.College ?? "N/A")</p>
+                <p class="mb-1"><strong>Department:</strong> @(Model.Department ?? "N/A")</p>
+                <p class="mb-1"><strong>Phone:</strong> @Model.Phone</p>
+                <p class="mb-0"><strong>Status:</strong> @(Model.IsVerified ? "Verified" : "Pending Verification")</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">My Submitted Reports (@reports.Count)</div>
+            <div class="card-body">
+                @if (!reports.Any())
+                {
+                    <p class="text-muted mb-0">You have not submitted any reports yet.</p>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var r in reports)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>#@r.Id @r.Title</strong>
+                                    <div class="small text-muted">@r.IncidentType • @r.ReportedAt.ToString("MMM dd, yyyy")</div>
+                                </div>
+                                <span class="badge @(r.Status == "Resolved" ? "bg-success" : "bg-warning text-dark")">@r.Status</span>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>

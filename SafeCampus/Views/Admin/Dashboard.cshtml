@@ -1,0 +1,71 @@
+@model SafeCampus.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="fas fa-gauge me-2 text-primary"></i>Admin Monitoring Dashboard</h2>
+    <div class="d-flex gap-2">
+        <a asp-controller="Report" asp-action="All" class="btn btn-primary btn-sm">Manage Reports</a>
+        <a asp-action="Users" class="btn btn-outline-primary btn-sm">Manage Users</a>
+        <a asp-action="EmergencyContacts" class="btn btn-outline-danger btn-sm">Emergency Contacts</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4 text-center">
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm p-3">
+            <h3 class="fw-bold text-primary mb-0">@Model.TotalReports</h3>
+            <small class="text-muted">Total Reports</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm p-3">
+            <h3 class="fw-bold text-warning mb-0">@Model.PendingReports</h3>
+            <small class="text-muted">Pending Review</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm p-3">
+            <h3 class="fw-bold text-success mb-0">@Model.ResolvedReports</h3>
+            <small class="text-muted">Resolved</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm p-3">
+            <h3 class="fw-bold text-info mb-0">@Model.TotalUsers</h3>
+            <small class="text-muted">Registered Members</small>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white fw-bold">Recent Incident Reports</div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.RecentReports)
+                {
+                    <tr>
+                        <td>#@r.Id</td>
+                        <td><a asp-controller="Report" asp-action="Details" asp-route-id="@r.Id">@r.Title</a></td>
+                        <td>@r.IncidentType</td>
+                        <td><span class="badge @(r.Severity == "Critical" ? "bg-danger" : r.Severity == "High" ? "bg-warning text-dark" : "bg-secondary")">@r.Severity</span></td>
+                        <td><span class="badge @(r.Status == "Resolved" ? "bg-success" : r.Status == "Pending" ? "bg-warning text-dark" : "bg-info")">@r.Status</span></td>
+                        <td>@r.ReportedAt.ToString("MMM dd")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

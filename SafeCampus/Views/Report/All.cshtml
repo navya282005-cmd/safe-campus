@@ -1,0 +1,76 @@
+@model List<SafeCampus.Models.IncidentReport>
+@{
+    ViewData["Title"] = "All Reports (Admin)";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="fas fa-shield-halved me-2 text-primary"></i>All Incident Reports</h2>
+    <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-outline-secondary">Back to Dashboard</a>
+</div>
+
+<form method="get" class="row g-2 mb-4 bg-white p-3 rounded shadow-sm">
+    <div class="col-md-3">
+        <select name="status" class="form-select">
+            <option value="">All Statuses</option>
+            <option value="Pending" selected="@(ViewBag.Status == "Pending")">Pending</option>
+            <option value="Under Review" selected="@(ViewBag.Status == "Under Review")">Under Review</option>
+            <option value="Resolved" selected="@(ViewBag.Status == "Resolved")">Resolved</option>
+            <option value="Dismissed" selected="@(ViewBag.Status == "Dismissed")">Dismissed</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="severity" class="form-select">
+            <option value="">All Severities</option>
+            <option value="Low" selected="@(ViewBag.Severity == "Low")">Low</option>
+            <option value="Medium" selected="@(ViewBag.Severity == "Medium")">Medium</option>
+            <option value="High" selected="@(ViewBag.Severity == "High")">High</option>
+            <option value="Critical" selected="@(ViewBag.Severity == "Critical")">Critical</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary w-100"><i class="fas fa-filter me-1"></i>Filter</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Reporter</th>
+                <th>Type</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>#@r.Id</td>
+                    <td>@r.Title<br /><small class="text-muted">@r.Location</small></td>
+                    <td>@(r.IsAnonymous ? "Anonymous" : (r.User?.FullName ?? "Guest"))</td>
+                    <td>@r.IncidentType</td>
+                    <td><span class="badge @(r.Severity == "Critical" ? "bg-danger" : r.Severity == "High" ? "bg-warning text-dark" : "bg-secondary")">@r.Severity</span></td>
+                    <td><span class="badge @(r.Status == "Resolved" ? "bg-success" : r.Status == "Pending" ? "bg-warning text-dark" : "bg-info")">@r.Status</span></td>
+                    <td>
+                        <form asp-action="UpdateStatus" method="post" class="d-flex gap-1">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="reportId" value="@r.Id" />
+                            <select name="newStatus" class="form-select form-select-sm" style="width:130px">
+                                <option value="Pending">Pending</option>
+                                <option value="Under Review">Under Review</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Dismissed">Dismissed</option>
+                            </select>
+                            <input type="text" name="adminNotes" class="form-control form-control-sm" placeholder="Notes..." />
+                            <button type="submit" class="btn btn-sm btn-success">Save</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

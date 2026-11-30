@@ -1,0 +1,171 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Section -->
+<section class="hero-section rounded-4 p-5 mb-5 text-white text-center"
+         style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);">
+    <div class="row align-items-center">
+        <div class="col-lg-8 mx-auto">
+            <i class="fas fa-shield-halved fa-4x mb-3 opacity-90"></i>
+            <h1 class="display-5 fw-bold mb-3">SafeCampus</h1>
+            <p class="lead mb-4">Community-Based Reporting & Monitoring Tool for Women's Safety in Colleges & Universities</p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+                <a href="/Report/Create" class="btn btn-warning btn-lg fw-bold px-4">
+                    <i class="fas fa-flag me-2"></i>Report an Incident
+                </a>
+                <a href="/Home/Emergency" class="btn btn-danger btn-lg px-4">
+                    <i class="fas fa-phone-volume me-2"></i>Emergency Help
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Cards -->
+<section class="mb-5">
+    <div class="row g-3 text-center">
+        <div class="col-6 col-md-3">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="stat-icon bg-primary-subtle rounded-3 p-3 mb-2 mx-auto" style="width:60px">
+                        <i class="fas fa-flag text-primary fa-lg"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0">@ViewBag.Stats.TotalReports</h3>
+                    <small class="text-muted">Total Reports</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="stat-icon bg-success-subtle rounded-3 p-3 mb-2 mx-auto" style="width:60px">
+                        <i class="fas fa-circle-check text-success fa-lg"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0">@ViewBag.Stats.Resolved</h3>
+                    <small class="text-muted">Resolved</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="stat-icon bg-info-subtle rounded-3 p-3 mb-2 mx-auto" style="width:60px">
+                        <i class="fas fa-users text-info fa-lg"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0">@ViewBag.Stats.TotalUsers</h3>
+                    <small class="text-muted">Members</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="stat-icon bg-warning-subtle rounded-3 p-3 mb-2 mx-auto" style="width:60px">
+                        <i class="fas fa-comments text-warning fa-lg"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0">@ViewBag.Stats.TotalPosts</h3>
+                    <small class="text-muted">Community Posts</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="mb-5">
+    <h2 class="fw-bold text-center mb-4">How SafeCampus Works</h2>
+    <div class="row g-4">
+        <div class="col-md-4 text-center">
+            <div class="step-circle bg-primary text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:70px;height:70px;font-size:1.5rem;font-weight:700">1</div>
+            <h5 class="fw-bold">Report Anonymously</h5>
+            <p class="text-muted small">Submit incidents securely — with or without revealing your identity. Every report matters.</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="step-circle bg-warning text-dark rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:70px;height:70px;font-size:1.5rem;font-weight:700">2</div>
+            <h5 class="fw-bold">Review & Action</h5>
+            <p class="text-muted small">Our admin team and campus security review every report and take appropriate action.</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="step-circle bg-success text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:70px;height:70px;font-size:1.5rem;font-weight:700">3</div>
+            <h5 class="fw-bold">Community Support</h5>
+            <p class="text-muted small">Join the community forum to share experiences, get support, and access safety resources.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Reports & Safety Tips -->
+<div class="row g-4 mb-5">
+    <!-- Recent Reports -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-danger text-white">
+                <i class="fas fa-clock me-2"></i>Recent Incident Reports
+            </div>
+            <div class="card-body p-0">
+                @if (ViewBag.RecentReports != null && ((List<SafeCampus.Models.IncidentReport>)ViewBag.RecentReports).Count > 0)
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var r in (List<SafeCampus.Models.IncidentReport>)ViewBag.RecentReports)
+                        {
+                            <li class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <span class="badge @(r.Severity == "Critical" ? "bg-danger" : r.Severity == "High" ? "bg-warning text-dark" : "bg-secondary") me-1">@r.Severity</span>
+                                        <strong class="small">@r.IncidentType</strong>
+                                        <div class="small text-muted"><i class="fas fa-location-dot me-1"></i>@r.Location</div>
+                                    </div>
+                                    <span class="badge @(r.Status == "Resolved" ? "bg-success" : r.Status == "Pending" ? "bg-warning text-dark" : "bg-info") text-wrap">@r.Status</span>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <div class="p-4 text-center text-muted">
+                        <i class="fas fa-check-circle fa-2x mb-2 text-success"></i>
+                        <p>No recent incidents. Campus is safe!</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Safety Tips Preview -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-info text-white">
+                <i class="fas fa-lightbulb me-2"></i>Safety Tips
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    @foreach (var tip in (List<SafeCampus.Models.SafetyTip>)ViewBag.SafetyTips)
+                    {
+                        <li class="list-group-item d-flex gap-3 align-items-start py-3">
+                            <i class="fas fa-@(tip.Icon) text-primary mt-1"></i>
+                            <div>
+                                <strong class="small">@tip.Title</strong>
+                                <p class="small text-muted mb-0">@(tip.Content.Length > 80 ? tip.Content.Substring(0, 80) + "..." : tip.Content)</p>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </div>
+            <div class="card-footer text-center">
+                <a href="/Home/SafetyTips" class="btn btn-sm btn-outline-info">View All Tips</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="card border-0 bg-primary text-white text-center p-4 mb-4 rounded-4">
+    <h4 class="fw-bold mb-2">Join the SafeCampus Community</h4>
+    <p class="mb-3">Create an account to report incidents, track progress, and connect with others.</p>
+    <div class="d-flex justify-content-center gap-3">
+        <a href="/Account/Register" class="btn btn-warning fw-bold">Get Started Free</a>
+        <a href="/Forum" class="btn btn-outline-light">Browse Community</a>
+    </div>
+</div>

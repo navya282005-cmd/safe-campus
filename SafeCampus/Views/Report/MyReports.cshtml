@@ -1,0 +1,60 @@
+@model List<SafeCampus.Models.IncidentReport>
+@{
+    ViewData["Title"] = "My Reports";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="fas fa-list me-2 text-primary"></i>My Incident Reports</h2>
+    <a asp-action="Create" class="btn btn-danger"><i class="fas fa-plus me-1"></i>New Report</a>
+</div>
+
+@if (ViewBag.IsGuest == true)
+{
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle me-2"></i>
+        You are currently browsing as a guest. <a asp-controller="Account" asp-action="Login" class="fw-bold">Log in</a> to track your submitted reports.
+    </div>
+}
+else if (Model.Count == 0)
+{
+    <div class="card border-0 shadow-sm text-center p-5">
+        <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+        <h5>No reports submitted yet</h5>
+        <p class="text-muted">If you witness or experience any unsafe incident, report it immediately.</p>
+        <a asp-action="Create" class="btn btn-primary mx-auto">Submit a Report</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white shadow-sm rounded">
+            <thead class="table-light">
+                <tr>
+                    <th>#ID</th>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Severity</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Reported</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td><strong>#@r.Id</strong></td>
+                        <td>@r.Title</td>
+                        <td>@r.IncidentType</td>
+                        <td><span class="badge @(r.Severity == "Critical" ? "bg-danger" : r.Severity == "High" ? "bg-warning text-dark" : "bg-secondary")">@r.Severity</span></td>
+                        <td>@r.Location</td>
+                        <td><span class="badge @(r.Status == "Resolved" ? "bg-success" : r.Status == "Pending" ? "bg-warning text-dark" : "bg-info")">@r.Status</span></td>
+                        <td>@r.ReportedAt.ToString("MMM dd, yyyy")</td>
+                        <td><a asp-action="Details" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">View</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

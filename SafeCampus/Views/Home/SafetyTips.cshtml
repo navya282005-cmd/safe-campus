@@ -1,0 +1,31 @@
+@model List<SafeCampus.Models.SafetyTip>
+@{
+    ViewData["Title"] = "Safety Tips";
+}
+
+<div class="text-center mb-4">
+    <h2 class="fw-bold text-primary"><i class="fas fa-lightbulb me-2"></i>Campus Safety Tips</h2>
+    <p class="text-muted">Practical guidelines to stay safe on and around campus.</p>
+</div>
+
+<div class="row g-4">
+    @foreach (var tip in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary-subtle text-primary rounded-circle p-3 me-3">
+                            <i class="fas fa-@(tip.Icon) fa-lg"></i>
+                        </div>
+                        <div>
+                            <span class="badge bg-secondary-subtle text-dark">@tip.Category</span>
+                            <h5 class="fw-bold mb-0 mt-1">@tip.Title</h5>
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-0">@tip.Content</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

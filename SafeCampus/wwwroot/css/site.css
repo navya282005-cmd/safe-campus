@@ -1,0 +1,28 @@
+.emergency-banner {
+    background-color: #dc3545;
+    color: #ffffff;
+    font-size: 0.875rem;
+}
+
+.stat-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.footer-custom {
+    background-color: #1f2937;
+    color: #d1d5db;
+}
+
+.footer-custom a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+.footer-custom a:hover {
+    text-decoration: underline;
+}

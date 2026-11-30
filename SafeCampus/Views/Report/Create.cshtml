@@ -1,0 +1,104 @@
+@model SafeCampus.Models.ReportIncidentViewModel
+@{
+    ViewData["Title"] = "Report an Incident";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-danger text-white py-3 rounded-top-4">
+                <h4 class="mb-0"><i class="fas fa-flag me-2"></i>Report a Safety Incident</h4>
+                <small>All reports are treated with strict confidentiality.</small>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label fw-semibold">Incident Title</label>
+                        <input asp-for="Title" class="form-control" placeholder="Brief summary of what happened" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="IncidentType" class="form-label fw-semibold">Incident Type</label>
+                            <select asp-for="IncidentType" class="form-select">
+                                <option value="">-- Select Type --</option>
+                                <option>Harassment</option>
+                                <option>Stalking</option>
+                                <option>Physical Assault</option>
+                                <option>Verbal Abuse</option>
+                                <option>Cyberbullying</option>
+                                <option>Unsafe Location</option>
+                                <option>Other</option>
+                            </select>
+                            <span asp-validation-for="IncidentType" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Severity" class="form-label fw-semibold">Severity Level</label>
+                            <select asp-for="Severity" class="form-select">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                                <option value="Critical">Critical (Immediate Danger)</option>
+                            </select>
+                            <span asp-validation-for="Severity" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-7">
+                            <label asp-for="Location" class="form-label fw-semibold">Location on Campus</label>
+                            <input asp-for="Location" class="form-control" placeholder="e.g., Library 2nd Floor, Hostel Gate B" />
+                            <span asp-validation-for="Location" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-5">
+                            <label asp-for="IncidentDate" class="form-label fw-semibold">Date &amp; Time</label>
+                            <input asp-for="IncidentDate" type="datetime-local" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fw-semibold">Detailed Description</label>
+                        <textarea asp-for="Description" rows="5" class="form-control" placeholder="Describe what happened, who was involved, and any details that can help..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="WitnessName" class="form-label fw-semibold">Witness Name (Optional)</label>
+                            <input asp-for="WitnessName" class="form-control" placeholder="If any" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="WitnessContact" class="form-label fw-semibold">Witness Contact (Optional)</label>
+                            <input asp-for="WitnessContact" class="form-control" placeholder="Phone or email" />
+                        </div>
+                    </div>
+
+                    <div class="card bg-light border-0 p-3 mb-4">
+                        <div class="form-check mb-2">
+                            <input asp-for="IsAnonymous" class="form-check-input" type="checkbox" />
+                            <label asp-for="IsAnonymous" class="form-check-label fw-semibold">
+                                <i class="fas fa-user-secret me-1"></i>Submit Anonymously (Your identity will not be linked to this report)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input asp-for="NotifyAuthorities" class="form-check-input" type="checkbox" />
+                            <label asp-for="NotifyAuthorities" class="form-check-label">
+                                Escalate to Campus Security / Authorities immediately
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-danger px-4 fw-bold">
+                            <i class="fas fa-paper-plane me-2"></i>Submit Report
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

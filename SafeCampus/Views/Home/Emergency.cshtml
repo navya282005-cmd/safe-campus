@@ -1,0 +1,27 @@
+@model List<SafeCampus.Models.EmergencyContact>
+@{
+    ViewData["Title"] = "Emergency Contacts";
+}
+
+<div class="text-center mb-4">
+    <h2 class="fw-bold text-danger"><i class="fas fa-phone-volume me-2"></i>Emergency Helplines</h2>
+    <p class="text-muted">Save these numbers for immediate assistance in any emergency.</p>
+</div>
+
+<div class="row g-3">
+    @foreach (var c in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <span class="badge bg-danger-subtle text-danger mb-2">@c.Category</span>
+                    <h5 class="fw-bold">@c.Name</h5>
+                    <p class="small text-muted">@c.Description</p>
+                    <a href="tel:@c.Phone" class="btn btn-danger w-100 fw-bold">
+                        <i class="fas fa-phone me-2"></i>Call @c.Phone
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

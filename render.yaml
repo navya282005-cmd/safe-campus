@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: safecampus
+    runtime: docker
+    rootDir: SafeCampus
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
